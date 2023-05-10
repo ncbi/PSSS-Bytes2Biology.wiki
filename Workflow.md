@@ -15,18 +15,18 @@ This is a high-level outline of the workflow for this hackathon team.  The exact
     * Align contigs with ElasticBLAST against a database
     * Find conserved domains on those contigs with RPSTBLASTN using ElasticBLAST
     * Download the FASTA for the SRA runs and align that back against the contig.
-    * Use the GFF file for a contig to explore features on contigs and neighboring genes to the target gene.
+    * Use the GFF file for a contig to explore features on the contig and neighboring genes to the target gene.
   
 
 # Computing and Storage
 
-For this hackathon we’ve set up an EC2 instance in AWS for each participant.
+For this hackathon we’ve set up an EC2 instance (server) in AWS for each participant.
 
 Each user’s instance has 194G of storage in /home/ubuntu
 
-Each user’s instance also has 217GB of SSD in /home/ubuntu/nvme_ssd
+Each user’s instance has 217GB of SSD in /home/ubuntu/nvme_ssd
 
-You will also have an S3 bucket set up for you. These buckets can persist once the computing instances are shut down.
+You will also have an S3 bucket set up for you. These buckets are cloud storage that persist even if you don't have a running instance.  
 
 # Searching the Sequence Read Archive (SRA).
 
