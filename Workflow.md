@@ -201,7 +201,7 @@ To download the contigs, make a BLAST database, and upload them to a cloud bucke
 ```
 aws s3 cp s3://elasticblast-jgiworkshop-394212713216/R219602/NitDOMTargeteWGA/IMG_Data/61272.assembled.fna .
 makeblastdb -in 61272.assembled.fna -parse_seqids -title "NitDOMTargeteWGA contigs (61272)" -dbtype nucl -out 61272.assembled
-aws s3 cp 61272.assembled.n* s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/
+aws s3 cp 61272.assembled.n* s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/ --recursive --exclude "*" --include "61272.assembled.n*"
 ```
 
 You can then align the SRA reads against the contigs with this command:
