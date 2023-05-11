@@ -100,7 +100,7 @@ Once you have the SRA reads you can try a few things:
 2. Align your query sequence(s) against the JGI contigs for your reads.
 3. Align the JGI contigs for your reads against a BLAST database 
 4. Find conserved domains on the JGI contigs for your reads.
-5. Align the SRA reads to a contig
+5. Align the SRA reads to a JGI contig
 6. Align the SRA reads to the query you used for Pebblescout.
 
 For the metadata exploration, you can use AWS Athena.  You can use ElasticBLAST for others.
