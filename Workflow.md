@@ -143,7 +143,7 @@ First, you need to install and enable ElasticBLAST:
 python3 -m venv .elb-venv
 source .elb-venv/bin/activate
 pip install wheel
-pip install elastic-blast==1.0.0
+pip install elastic-blast==1.1.0
 ```
 
 ## Running BLASTN (DNA-DNA) 
