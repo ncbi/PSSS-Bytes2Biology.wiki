@@ -152,7 +152,7 @@ elastic-blast submit --aws-region us-west-2 --query s3://elasticblast-jgiworksho
 
 This command will take a few minutes to return while it submits.  After it returns, you may monitor the results by running:
 ```
-elastic-blast status --results s3://elasticblast-USERNAME/results/REPLACEME
+elastic-blast status --aws-region us-west-2 --results s3://elasticblast-USERNAME/results/REPLACEME
 ```
 
 When elastic-blast reports that all batches have finished, you can retrieve results with the command below.
