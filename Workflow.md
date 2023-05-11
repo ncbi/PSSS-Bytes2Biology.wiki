@@ -5,7 +5,7 @@ This document describes the tools and steps in the workflow for this hackathon t
 
 # Workflow Overview
 
-This is a high-level outline of the workflow for this hackathon team.  The exact steps will depend upon discussions with the team and the interest of the participants.  Bullet points with the same indentation are independent of each other.  (FIXME: replace with figure)
+This is a high-level outline of the workflow for this hackathon team.  The exact steps will depend upon discussions with the team and the interest of the participants.  Bullet points with the same indentation are independent of each other.  
 
 
 * Search sequence data against SRA with Pebblescout or SourMash
@@ -99,7 +99,9 @@ Once you have the SRA reads you can try a few things:
 1. Explore the metadata for the reads you have identified.  This can tell you about blah, blah, blah.
 2. Align your query sequence(s) against the JGI contigs for your reads.
 3. Align the JGI contigs for your reads against a BLAST database 
-3. Find conserved domains on the JGI contigs for your reads.
+4. Find conserved domains on the JGI contigs for your reads.
+5. Align the SRA reads to a contig
+6. Align the SRA reads to the query you used for Pebblescout.
 
 For the metadata exploration, you can use AWS Athena.  You can use ElasticBLAST for other three.
 
