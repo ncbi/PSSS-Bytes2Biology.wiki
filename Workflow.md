@@ -34,6 +34,8 @@ SRA is big with more than 36 PB of data.  Tools such as PebbleScout and SourMash
 
 We describe how to run Pebblescout and SourMash.  Pebblescout requires a query that is at least 42 bases long.  SourMash requires one or more genomes of at least 10,000 bases as a query (https://dib-lab.github.io/2022-paper-branchwater-software/)
 
+In this hackathon we will be using Pebblescout for the workflow.  For participants, who wish to try out SourMash, we have instructions for running a SourMash query. 
+
 ## Pebblescout
 We will use this [page](https://pebblescout.ncbi.nlm.nih.gov/) to search SRA with Pebblescout.  Pebblescout can run in three different modes that are Profile, Summary, and Detailed.  Here, we discuss the Summary mode.  An input file can be uploaded to this page or it can be pasted into a text box.  Results can be viewed on this page or a TSV file downloaded.  The fields in the TSV file are described in the Pebblescout [documentation](https://pebblescout.ncbi.nlm.nih.gov/?view=doc).  The TSV file has one line per accession identified and three scores are included in that line: raw score, percent coverage, and the Pebblescout score.  The percent coverage and the Pebblescout score (a normalized score) are probably the most interesting for this work.  
 
