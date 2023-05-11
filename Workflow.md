@@ -196,7 +196,7 @@ You can also use ElasticBLAST to align the SRA reads corresponding to a contig b
 
 There are a few steps here.  First, you need to download the contigs to your instance and make a BLAST database out of them. Second, you upload that database to a cloud bucket. Next, you can run ElasticBLAST using the pre-formatted FASTA for the SRA accession matching the contigs. 
 
-The examples below use the ETNvirmetaSPAdes_5 contigs and the corresponding SRA accession.  You will need to substitute the contigs and SRA accession you want to align as well as the path to your own S3 bucket.
+The example below use the ENitDOMTargeteWGA/ contigs and the corresponding SRA accession.  You will need to substitute the contigs and SRA accession you want to align as well as the path to your own S3 bucket.
 
 To download the contigs, make a BLAST database, and upload them to a cloud bucket, you should run these steps:
 
@@ -209,7 +209,7 @@ aws s3 cp 61272.assembled.n* s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/ --r
 You can then align the SRA reads against the contigs with this command:
 
 ```
-elastic-blast submit --aws-region us-west-2 --query s3://elasticblast-jgiworkshop-251683317823/fasta_files/SRR5165157.fa --db s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/61272.assembled --program blastn --num-nodes 2 --results s3://elasticblast-USERNAME/results/REPLACEME/ -- -evalue 0.00001 -max_target_seqs 500  -perc_identity 95 -outfmt "6 std qlen slen"
+elastic-blast submit --aws-region us-west-2 --batch-len 400000000 --query s3://elasticblast-jgiworkshop-251683317823/fasta_files/SRR5165157.fa --db s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/61272.assembled --program blastn --num-nodes 2 --results s3://elasticblast-USERNAME/results/REPLACEME/ -- -evalue 0.00001 -max_target_seqs 500  -perc_identity 95 -outfmt "6 std qlen slen"
 ```
 This command uses SRR5165157.fa as the query and the contigs from 61272.assembled.fna as the database.  You will want to replace those values with the ones that you wish to run
 
@@ -228,10 +228,10 @@ makeblastdb -in MYQUERY.fna -parse_seqids -title "MYQUERY" -dbtype nucl -out MYQ
 aws s3 cp MYQUERY.n* s3://elasticblast-USERNAME/DB/MYQUERY
 ```
 
-You can then align the SRA reads against your query with this command (again replacing MYQUERY with your actual query name).
+You can then align the SRA reads against your query with this command (again replacing MYQUERY with your actual query name).  Again, this example uses SRR5165157.fa as the query.  You can replace it with any SRA FASTA file.
 
 ```
-elastic-blast submit --aws-region us-west-2 --query s3://FIXME --db s3://elasticblast-USERNAME/DB/MYQUERY --program blastn --num-nodes 2 --results s3://elasticblast-USERNAME/results/REPLACEME/ -- -evalue 0.00001 -max_target_seqs 500  -perc_identity 95 -outfmt "6 std qlen slen"
+elastic-blast submit --aws-region us-west-2 --batch-len 400000000 --query -query s3://elasticblast-jgiworkshop-251683317823/fasta_files/SRR5165157.fa  --db s3://elasticblast-USERNAME/DB/MYQUERY --program blastn --num-nodes 2 --results s3://elasticblast-USERNAME/results/REPLACEME/ -- -evalue 0.00001 -max_target_seqs 500  -perc_identity 95 -outfmt "6 std qlen slen"
 ```
 
 Copy the results from the bucket to your instance using the same procedure as above.
