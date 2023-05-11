@@ -103,7 +103,7 @@ Once you have the SRA reads you can try a few things:
 5. Align the SRA reads to a contig
 6. Align the SRA reads to the query you used for Pebblescout.
 
-For the metadata exploration, you can use AWS Athena.  You can use ElasticBLAST for other three.
+For the metadata exploration, you can use AWS Athena.  You can use ElasticBLAST for others.
 
 
 # Metadata
