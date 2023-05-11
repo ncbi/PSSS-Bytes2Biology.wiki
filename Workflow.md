@@ -199,16 +199,17 @@ The examples below use the ETNvirmetaSPAdes_5 contigs and the corresponding SRA 
 To download the contigs, make a BLAST database, and upload them to a cloud bucket, you should run these steps:
 
 ```
-aws s3 cp s3://elasticblast-jgiworkshop-394212713216/R219596/ETNvirmetaSPAdes_5/IMG_Data/184068.assembled.fna .
-makeblastdb -in 184068.assembled.fna -parse_seqids -title "ETNvirmetaSPAdes_5 contigs (184068)" -dbtype nucl -out 184068.assembled
-aws s3 cp 184068.assembled.n* s3://elasticblast-USERNAME/DB/ETNvirmetaSPAdes_5/
+aws s3 cp s3://elasticblast-jgiworkshop-394212713216/R219602/NitDOMTargeteWGA/IMG_Data/61272.assembled.fna .
+makeblastdb -in 61272.assembled.fna -parse_seqids -title "NitDOMTargeteWGA contigs (61272)" -dbtype nucl -out 61272.assembled
+aws s3 cp 61272.assembled.n* s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/
 ```
 
 You can then align the SRA reads against the contigs with this command:
 
 ```
-elastic-blast submit --query s3://FIXME --db s3://elasticblast-USERNAME/DB/ETNvirmetaSPAdes_5/184068.assembled --program blastn --num-nodes 2 --results s3://elasticblast-USERNAME/results/REPLACEME/ -- -evalue 0.00001 -max_target_seqs 500  -perc_identity 95 -outfmt "6 std qlen slen"
+elastic-blast submit --query s3://elasticblast-jgiworkshop-251683317823/fasta_files/SRR5165157.fa --db s3://elasticblast-USERNAME/DB/NitDOMTargeteWGA/61272.assembled --program blastn --num-nodes 2 --results s3://elasticblast-USERNAME/results/REPLACEME/ -- -evalue 0.00001 -max_target_seqs 500  -perc_identity 95 -outfmt "6 std qlen slen"
 ```
+This command uses SRR5165157.fa as the query and the contigs from 61272.assembled.fna as the database.  You will want to replace those values with the ones that you wish to run
 
 Copy the results from the bucket to your instance using the same procedure as above.
 
